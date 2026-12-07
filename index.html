@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Criativos &amp; Produtos · Bixo Grillo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Identidade clara, premium — fundo branco, verde sofisticado nos detalhes, Fraunces + Inter. Design comprometido com tema claro. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg-alt:#f6f8f4; --surface:#ffffff; --ink:#1b2620; --muted:#64706a;
+  --line:#e6eae1; --line-2:#eef1ea; --pine:#1f5b3c; --pine-ink:#184a30; --sage:#8aae96; --sage-soft:#eef4ec;
+  --good:#1f7a4d; --warn:#9a6a16; --warn-bg:#f8efd9; --crit:#a8392a; --crit-bg:#f8e7e2;
+  --shadow:0 1px 2px rgba(27,42,34,.04),0 10px 30px rgba(27,42,34,.05);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:560;text-wrap:balance;line-height:1.1;margin:0;color:var(--pine-ink)}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);letter-spacing:-.012em;margin-bottom:.1em}
+h3{font-size:1.12rem;font-weight:600;color:var(--ink)}
+p{margin:.5em 0}
+a{color:var(--pine);text-underline-offset:2px}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pine)}
+.lede{color:var(--muted);font-size:1.03rem;max-width:64ch}
+.num{font-variant-numeric:tabular-nums}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.sticky b{font-family:var(--serif);font-weight:600;color:var(--pine-ink)}
+.tag{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+section{padding-block:40px;border-top:1px solid var(--line)}
+section.alt{background:var(--bg-alt);border-top:1px solid var(--line)}
+.hero{padding-block:54px 34px}
+.hero h1{font-size:clamp(2.6rem,6.8vw,4.6rem);letter-spacing:-.022em;margin:.14em 0 .2em}
+.hero .sub{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:18px}
+.hero .sub b{color:var(--ink)}
+.findings{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:15px;counter-reset:f}
+.findings li{counter-increment:f;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 50px;position:relative;box-shadow:var(--shadow);font-size:.93rem}
+.findings li::before{content:counter(f);position:absolute;left:16px;top:17px;width:24px;height:24px;border-radius:50%;background:var(--sage-soft);color:var(--pine-ink);font-size:.78rem;font-weight:700;display:grid;place-items:center;font-family:var(--serif);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.subhead h3{font-family:var(--serif);font-size:1.3rem;color:var(--pine-ink)}
+.subhead .cap{font-size:.8rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{font-size:1.04rem;line-height:1.2}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.c-active{background:var(--sage-soft);color:var(--good)}
+.c-paused{background:var(--warn-bg);color:var(--warn)}
+.c-crit{background:var(--crit-bg);color:var(--crit)}
+.c-new{background:#e7eef8;color:#2b5aa0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line-2);padding-top:12px}
+.metrics div{min-width:0}
+.metrics .m{font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.metrics .x{font-size:1.02rem;font-weight:600;font-family:var(--serif);color:var(--ink)}
+.why{font-size:.88rem;color:var(--muted)}
+.why b{color:var(--ink)}
+.cardfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;font-size:.82rem}
+.cardfoot a{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;color:var(--pine);background:var(--bg-alt)}
+.cardfoot .lowconf{color:var(--muted);font-size:.76rem;align-self:center}
+.pos{color:var(--good)}.neg{color:var(--crit)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:180px}
+thead th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:var(--bg-alt)}
+tbody tr:last-child td{border-bottom:0}
+.cls{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.02em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+.q .item p{margin:.2em 0;font-size:.9rem}
+.q .item .ask{font-weight:650;color:var(--pine-ink)}
+.brief{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.brief .b{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.brief .b .p{font-size:.68rem;font-weight:700;color:var(--pine);letter-spacing:.06em;text-transform:uppercase}
+.brief .b h3{margin:.3em 0 .1em}
+.muted{color:var(--muted)}
+.flag{background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.86rem;margin-top:16px}
+@media (max-width:720px){.cols,.q{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div class="sticky"><div class="wrap"><b><span>Bixo Grillo</span> — Criativos & Produtos</b><span class="tag"><span>30/11</span> – <span>06/12/2026</span></span></div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Para o time de conteúdo · Meta Ads + GA4 · Edição semanal</div>
+  <h1>Criativos & Produtos</h1>
+  <p class="lede"><span>Quais peças estão vendendo, por que merecem ser reproduzidas e o que vale gravar. Compras e receita dos anúncios são as atribuídas pela Meta; não são vendas confirmadas da loja.</span></p>
+  <div class="sub">
+    <span>Conta <b><span>Bixo Grillo - ADS</span></b></span><span>Janela <b><span>30/11</span>–<span>06/12/2026</span></b> (seg–dom)</span>
+    <span>Fontes <b>Meta Ads · GA4</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">O essencial</div>
+  <h2>Principais descobertas</h2>
+  <p class="lede" style="margin-bottom:22px">Quatro leituras que orientam a produção de conteúdo desta semana.</p>
+  <ol class="findings" style="grid-template-columns:repeat(auto-fit,minmax(max(246px,clamp(calc(25% - 11.25px),calc((1029px - 100%) * 999),calc(50% - 7.5px))),1fr))">
+      <li><b>A Calça Pantacourt sustenta criativos e vitrine.</b> Três criativos da peça estão entre os melhores da semana e ela ocupa cinco das dez posições de maior receita de item no Google Analytics, com a <span>Calça Pantacourt Malha - Preta</span> liderando em unidades (<span>144</span>).</li>
+      <li><b>O carrossel do Vestido Aurea teve o maior volume atribuído pelos anúncios:</b> <span>137</span> compras atribuídas pela Meta e ROAS <span>4,8</span>, com eficiência menor que na semana anterior (<span>7,8</span> para <span>4,8</span>); os dados não mostram a causa.</li>
+      <li><b>A resposta do Vestido Aurea varia muito por cor.</b> A <span>Vestido Boho Liso Longo Aurea - Marsala</span> e a <span>Vestido Boho Liso Longo Aurea - Terracota</span> estão entre as dez peças de maior receita de item no Google Analytics, enquanto a <span>Vestido Boho Liso Longo Aurea - Preto</span> soma <span>3.064</span> visualizações com apenas <span>1,0%</span> de compras por visualização. Isso é o registro; a causa não está nos dados e é hipótese a testar.</li>
+      <li><b>O carrossel do Vestido Eloá multiplicou o volume de compras atribuídas:</b> de <span>6</span> para <span>54</span> compras atribuídas pela Meta, com ROAS de <span>11,4</span> para <span>7,5</span> — mais volume com eficiência menor, sem que os dados indiquem a causa.</li>
+  </ol>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que reproduzir</div>
+  <h2>Melhores criativos dos últimos 7 dias</h2>
+  <p class="lede">Os anúncios que mais venderam na janela, identificados por ID real, com as métricas individuais que explicam por que merecem atenção. ROAS e CPA de combinação campanha×anúncio; eficiência exige amostra, por isso o volume de compras aparece em cada card.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div class="top"><h3><span>Vestido Aurea — carrossel do post</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Carrossel de post do Instagram. <b>Maior volume de compras atribuídas da semana</b>, com eficiência menor que na semana anterior.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$5.527</span></div></div><div><div class="m">Compras</div><div class="x"><span>137</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>4,8</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$26,5k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$40</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,60%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,75</span></div></div></div><div class="cardfoot"><a href="https://fb.me/2dMwQATw7uWX5hG" target="_blank" rel="noopener">Prévia do anúncio</a></div></div>
+    <div class="card"><div class="top"><h3><span>Vestido Trapézio — valor percebido</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Vídeo de ângulo sobre o valor percebido da peça. Segundo maior volume de compras atribuídas, com eficiência menor que na semana anterior.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$5.013</span></div></div><div><div class="m">Compras</div><div class="x"><span>115</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>4,4</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$22,1k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$44</span></div></div><div><div class="m">CTR link</div><div class="x"><span>1,89%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$1,01</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DctxmBPsAEy/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — jeans aperta, malha liberta</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Comparação direta entre jeans e malha. Volume alto de compras atribuídas, com o CPA mais alto entre os melhores desta semana.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$4.839</span></div></div><div><div class="m">Compras</div><div class="x"><span>96</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>4,2</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$20,5k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$50</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,03%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,95</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DctxZ_JsTQy/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — carrossel de conceito</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Carrossel com o conceito da peça. Volume alto com um dos melhores ROAS entre os destaques.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$3.716</span></div></div><div><div class="m">Compras</div><div class="x"><span>92</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>5,3</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$19,5k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$40</span></div></div><div><div class="m">CTR link</div><div class="x"><span>1,74%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$1,11</span></div></div></div><div class="cardfoot"><a href="https://fb.me/1UozayK2nRNVT7f" target="_blank" rel="noopener">Prévia do anúncio</a></div></div>
+    <div class="card"><div class="top"><h3><span>Vestido Morceguinho — a primavera chegou</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Vídeo em formato de conteúdo de cliente. Mais que dobrou as compras atribuídas em relação à semana anterior, com eficiência menor.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$3.819</span></div></div><div><div class="m">Compras</div><div class="x"><span>83</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>4,8</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$18,5k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$46</span></div></div><div><div class="m">CTR link</div><div class="x"><span>1,25%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$1,31</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DekA8olM17V/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — a calça sem numeração</span></h3><span class="chip c-active">Ativo</span></div><div class="why">Vídeo de ângulo sobre a modelagem sem numeração. <b>Melhor ROAS e menor CPA entre os melhores</b>, com eficiência acima da semana anterior.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$3.156</span></div></div><div><div class="m">Compras</div><div class="x"><span>97</span></div></div><div><div class="m">ROAS</div><div class="x pos"><span>5,8</span></div></div><div><div class="m">Receita</div><div class="x"><span>R$18,4k</span></div></div><div><div class="m">CPA</div><div class="x"><span>R$33</span></div></div><div><div class="m">CTR link</div><div class="x"><span>2,69%</span></div></div><div><div class="m">CPC link</div><div class="x"><span>R$0,92</span></div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DctxZyXstzj/" target="_blank" rel="noopener">▶ Post IG</a></div></div>
+  </div>
+
+  <div class="subhead"><h3>Promissores</h3><span class="cap">Sinal positivo inicial — resultado promissor, ainda com poucas compras para confirmar consistência</span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><h3><span>Bolsas — ponto de vista</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Vídeo em ponto de vista com as bolsas. Investimento pequeno e uma compra atribuída: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$2</span></div></div><div><div class="m">Compras</div><div class="x"><span>1</span></div></div><div><div class="m">ROAS</div><div class="x"><span>155,7</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DeOs6q2MgdJ/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+    <div class="card"><div class="top"><h3><span>Coleção Lua e Sol — criativo de influencer</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Criativo de influencer da coleção; o anúncio não identifica a peça. Investimento pequeno e uma compra atribuída: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$15</span></div></div><div><div class="m">Compras</div><div class="x"><span>1</span></div></div><div><div class="m">ROAS</div><div class="x"><span>51,8</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/Dgh4an7sfSI/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+    <div class="card"><div class="top"><h3><span>Vestido Morceguinho Vermelho — provador</span></h3><span class="chip c-new">Sinal inicial</span></div><div class="why">Vídeo de ângulo gravado no provador. Investimento pequeno e uma compra atribuída: ROAS alto, ainda sem amostra para confirmar.</div><div class="metrics"><div><div class="m">Invest.</div><div class="x"><span>R$5</span></div></div><div><div class="m">Compras</div><div class="x"><span>1</span></div></div><div><div class="m">ROAS</div><div class="x"><span>43,1</span>*</div></div></div><div class="cardfoot"><a href="https://www.instagram.com/p/DdG2B-JsvBC/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra baixa</span></div></div>
+  </div>
+  <div class="flag">🔎 <b>Prévias.</b> "Post IG" abre o post real usado como criativo; "Prévia do anúncio" abre o preview do Meta. O conteúdo do vídeo costuma exigir login do Instagram/Meta.</div>
+</section>
+
+<section>
+  <div class="eyebrow">Duas semanas</div>
+  <h2>Criativos que se destacam por mais tempo</h2>
+  <p class="lede">Comparamos <span>23/11</span>–<span>29/11</span> com <span>30/11</span>–<span>06/12</span>, sempre pelo <b>ID real</b> do anúncio. A regra de ouro é separar <b>eficiência</b> (ROAS/CPA, proporcionais) de <b>investimento</b>: menos compras com menos verba não é perda de força. Amostras pequenas aparecem sinalizadas.</p>
+
+  <div class="subhead"><h3>Consistentes</h3><span class="cap">bons resultados nas duas semanas — referências prioritárias</span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — jeans aperta, malha liberta</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com volume parecido e eficiência menor na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>97</span> → <span>96</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>6,0</span> → <span>4,2</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$31</span> → <span>R$50</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — carrossel de conceito</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com mais compras atribuídas e eficiência menor na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>81</span> → <span>92</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>7,3</span> → <span>5,3</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$22</span> → <span>R$40</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Calça Pantacourt — a calça sem numeração</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Manteve-se no topo nas duas semanas, com volume parecido e ROAS maior na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>101</span> → <span>97</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>5,6</span> → <span>5,8</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$27</span> → <span>R$33</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Vestido Morceguinho — o mais amado</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com menos compras atribuídas e eficiência menor na segunda.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>43</span> → <span>36</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>6,0</span> → <span>4,4</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$30</span> → <span>R$42</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Vestido Trapézio — um vestido, vários moods</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com mais compras atribuídas na segunda e eficiência próxima.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>13</span> → <span>18</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>8,2</span> → <span>7,1</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$21</span> → <span>R$34</span></div></div></div></div>
+    <div class="card"><div class="top"><h3><span>Black Friday — conceito de preço único</span></h3><span class="chip c-active">Consistente</span></div><div class="why">Consistente nas duas semanas, com mais compras atribuídas na segunda; a campanha desse conceito está pausada.</div><div class="metrics"><div><div class="m">Compras S1→S2</div><div class="x"><span>3</span> → <span>17</span></div></div><div><div class="m">ROAS S1→S2</div><div class="x pos"><span>6,2</span> → <span>6,5</span></div></div><div><div class="m">CPA S1→S2</div><div class="x"><span>R$25</span> → <span>R$29</span></div></div></div></div>
+  </div>
+
+  <div class="subhead"><h3>Novos destaques da semana</h3><span class="cap">passaram a performar agora — recuperação, mais entrega ou estreia</span></div>
+  <div class="grid">
+    <p class="why">Nenhum criativo nesta categoria nesta semana.</p>
+  </div>
+
+  <div class="subhead"><h3>Em observação e saídas do topo</h3><span class="cap">mudanças de entrega ou de eficiência — mencionadas para explicar o ranking</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criativo</th><th>Produto</th><th>S1 compras</th><th>S1 ROAS</th><th>S2 compras</th><th>S2 ROAS</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td><span>Vestido Aurea — carrossel do post</span></td><td style="text-align:left;white-space:normal"><span>Vestido Aurea</span></td><td><span>125</span></td><td><span>7,8</span></td><td><span>137</span></td><td><span>4,8</span></td><td style="text-align:left;white-space:normal"><span>Perdeu eficiência</span> — ROAS caiu com mais compras atribuídas</td></tr>
+      <tr><td><span>Vestido Trapézio — valor percebido</span></td><td style="text-align:left;white-space:normal"><span>Vestido Trapézio</span></td><td><span>101</span></td><td><span>8,1</span></td><td><span>115</span></td><td><span>4,4</span></td><td style="text-align:left;white-space:normal"><span>Perdeu eficiência</span> — ROAS caiu com mais compras atribuídas</td></tr>
+      <tr><td><span>Calça Pantacourt — jeans aperta, malha liberta</span></td><td style="text-align:left;white-space:normal"><span>Calça Pantacourt</span></td><td><span>97</span></td><td><span>6,0</span></td><td><span>96</span></td><td><span>4,2</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Calça Pantacourt — carrossel de conceito</span></td><td style="text-align:left;white-space:normal"><span>Calça Pantacourt</span></td><td><span>81</span></td><td><span>7,3</span></td><td><span>92</span></td><td><span>5,3</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Vestido Morceguinho — a primavera chegou</span></td><td style="text-align:left;white-space:normal"><span>Vestido Morceguinho</span></td><td><span>35</span></td><td><span>7,0</span></td><td><span>83</span></td><td><span>4,8</span></td><td style="text-align:left;white-space:normal"><span>Perdeu eficiência</span> — ROAS caiu com bem mais compras atribuídas</td></tr>
+      <tr><td><span>Calça Pantacourt — a calça sem numeração</span></td><td style="text-align:left;white-space:normal"><span>Calça Pantacourt</span></td><td><span>101</span></td><td><span>5,6</span></td><td><span>97</span></td><td><span>5,8</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Vestido Eloá — carrossel do post</span></td><td style="text-align:left;white-space:normal"><span>Vestido Eloá</span></td><td><span>6</span></td><td><span>11,4</span></td><td><span>54</span></td><td><span>7,5</span></td><td style="text-align:left;white-space:normal"><span>Perdeu eficiência</span> — ROAS caiu com volume muito maior</td></tr>
+      <tr><td><span>Vestido Morceguinho — o mais amado</span></td><td style="text-align:left;white-space:normal"><span>Vestido Morceguinho</span></td><td><span>43</span></td><td><span>6,0</span></td><td><span>36</span></td><td><span>4,4</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Vestido Trapézio — um vestido, vários moods</span></td><td style="text-align:left;white-space:normal"><span>Vestido Trapézio</span></td><td><span>13</span></td><td><span>8,2</span></td><td><span>18</span></td><td><span>7,1</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+      <tr><td><span>Black Friday — conceito de preço único</span></td><td style="text-align:left;white-space:normal"><span>Peça não identificada no anúncio</span></td><td><span>3</span></td><td><span>6,2</span></td><td><span>17</span></td><td><span>6,5</span></td><td style="text-align:left;white-space:normal"><span>Consistente</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="why" style="margin-top:12px"><span>Comparação pelo ID real de cada anúncio. <b>Perdeu eficiência</b> quer dizer ROAS proporcional menor, não necessariamente menos compras; os dados não indicam a causa.</span></p>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">Vitrine</div>
+  <h2>Produtos que mais venderam</h2>
+  <p class="lede">Métricas de item do GA4 na janela (visualizações, carrinhos, unidades, receita). Não usamos "sessões por produto": o agrupamento repete contagens entre variantes — lacuna declarada.</p>
+  <div style="margin-top:16px">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Produto</th><th>Receita</th><th>Unid.</th><th>Views</th><th>ATC</th><th>Compras por visualização</th></tr></thead>
+    <tbody>
+      <tr><td><span>Calça Pantacourt Malha - Preta</span></td><td><span>R$17.830</span></td><td><span>144</span></td><td><span>1.618</span></td><td><span>58</span></td><td><span>8,9%</span></td></tr>
+      <tr><td><span>Calça Pantacourt Malha - Marrom</span></td><td><span>R$7.946</span></td><td><span>63</span></td><td><span>1.047</span></td><td><span>35</span></td><td><span>6,0%</span></td></tr>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Marsala</span></td><td><span>R$6.889</span></td><td><span>56</span></td><td><span>1.502</span></td><td><span>31</span></td><td><span>3,7%</span></td></tr>
+      <tr><td><span>Calça Pantacourt Malha - Marsala</span></td><td><span>R$5.935</span></td><td><span>49</span></td><td><span>788</span></td><td><span>23</span></td><td><span>6,2%</span></td></tr>
+      <tr><td><span>Vestido Morceguinho - Branco</span></td><td><span>R$5.748</span></td><td><span>49</span></td><td><span>1.278</span></td><td><span>15</span></td><td><span>3,8%</span></td></tr>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Terracota</span></td><td><span>R$5.120</span></td><td><span>41</span></td><td><span>1.444</span></td><td><span>21</span></td><td><span>2,8%</span></td></tr>
+      <tr><td><span>Vestido Trapézio Longo Indiano - Preto</span></td><td><span>R$4.715</span></td><td><span>39</span></td><td><span>1.353</span></td><td><span>23</span></td><td><span>2,9%</span></td></tr>
+      <tr><td><span>Calça Pantacourt Malha - Verde Esmeralda</span></td><td><span>R$4.500</span></td><td><span>37</span></td><td><span>459</span></td><td><span>9</span></td><td><span>8,1%</span></td></tr>
+      <tr><td><span>Calça Pantacourt Malha - Terracota</span></td><td><span>R$4.365</span></td><td><span>36</span></td><td><span>1.117</span></td><td><span>17</span></td><td><span>3,2%</span></td></tr>
+      <tr><td><span>Vestido Curto Morceguinho - Vinho</span></td><td><span>R$4.206</span></td><td><span>35</span></td><td><span>665</span></td><td><span>8</span></td><td><span>5,3%</span></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <div class="subhead"><h3>Oportunidades nos produtos</h3><span class="cap">muito interesse × pouca exposição</span></div>
+  <div class="cols">
+    <div style="min-width:0">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Muito interesse, pouca compra</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+    <tbody>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Preto</span></td><td><span>3.064</span></td><td><span>1,0%</span></td><td><span>29</span></td></tr>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Marrom</span></td><td><span>1.544</span></td><td><span>1,8%</span></td><td><span>27</span></td></tr>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Verde Militar</span></td><td><span>839</span></td><td><span>0,5%</span></td><td><span>4</span></td></tr>
+      <tr><td><span>Vestido Boho Liso Longo Aurea - Azul Marinho</span></td><td><span>800</span></td><td><span>0,6%</span></td><td><span>5</span></td></tr>
+      <tr><td><span>Vestido Pontas Duna - Preto</span></td><td><span>681</span></td><td><span>1,2%</span></td><td><span>8</span></td></tr>
+      <tr><td><span>Vestido Longo Eloá - Preto</span></td><td><span>674</span></td><td><span>1,0%</span></td><td><span>7</span></td></tr>
+    </tbody>
+  </table></div>
+      <p class="why"><span>Peças com <span>110</span> visualizações ou mais que converteram abaixo da loja (<span>2,73%</span>) além do que o acaso explica. Entre as mostradas, quatro são cores do Vestido Boho Liso Longo Aurea; os dados não indicam o motivo.</span></p>
+    </div>
+    <div style="min-width:0">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Pouca exposição, boa resposta</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+    <tbody>
+      <tr><td><span>Incenso Hippie Soul - Mistico sortidos - Compre junto sem frete</span></td><td><span>90</span></td><td><span>20,0%</span></td><td><span>18</span></td></tr>
+      <tr><td><span>Blusa Básica de Alcinha - Azul</span></td><td><span>39</span></td><td><span>25,6%</span></td><td><span>10</span></td></tr>
+      <tr><td><span>Blusa Básica de Alcinha - Branca</span></td><td><span>104</span></td><td><span>9,6%</span></td><td><span>10</span></td></tr>
+      <tr><td><span>Blusa Oversized Malha - Atena Mostarda</span></td><td><span>50</span></td><td><span>14,0%</span></td><td><span>7</span></td></tr>
+      <tr><td><span>Colar Boho Regulável - Hamsá</span></td><td><span>53</span></td><td><span>13,2%</span></td><td><span>7</span></td></tr>
+      <tr><td><span>Brinco Escamas de Peixe - Reggae</span></td><td><span>29</span></td><td><span>17,2%</span></td><td><span>5</span></td></tr>
+    </tbody>
+  </table></div>
+      <p class="why"><span>Peças com menos de <span>110</span> visualizações que converteram acima da loja (<span>2,73%</span>) além do que o acaso explica. Com visualizações tão baixas, cada linha é hipótese para testar com mais vitrine, não resultado confirmado.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A conexão</div>
+  <h2>Cruzamento entre criativos e produtos</h2>
+  <div class="q" style="margin-top:16px">
+    <div class="item"><p class="ask">Anunciamos o que mais vende?</p><p><span>Sim, em boa medida: as dez peças de maior receita de item no Google Analytics pertencem a quatro linhas que têm criativo nos anúncios — Calça Pantacourt, Vestido Aurea, Vestido Morceguinho e Vestido Trapézio. A <span>Calça Pantacourt Malha - Preta</span> lidera as unidades registradas no Google Analytics e tem três criativos entre os melhores da semana.</span></p></div>
+    <div class="item"><p class="ask">O que vende no site e recebe pouca mídia?</p><p><span>A <span>Blusa Básica de Alcinha - Azul</span> e a <span>Blusa Básica de Alcinha - Branca</span> converteram acima da loja com muito pouca vitrine (<span>25,6%</span> e <span>9,6%</span> contra <span>2,73%</span>), e nenhuma delas tem criativo entre os mostrados; o <span>Colar Boho Regulável - Hamsá</span> e o <span>Brinco Escamas de Peixe - Reggae</span> aparecem na mesma faixa. Com tão poucas visualizações, é hipótese para testar, não resultado.</span></p></div>
+    <div class="item"><p class="ask">Que formato dá para transferir?</p><p><span>Nas duas semanas se mantiveram o vídeo de ângulo da Calça Pantacourt sobre a modelagem, o carrossel de conceito da mesma peça, a comparação direta entre jeans e malha, o vídeo de conteúdo de cliente do Vestido Morceguinho e o vídeo de conceito do Vestido Trapézio. Ângulo que explica a modelagem, carrossel de conceito e conteúdo de cliente são os formatos com referência mais sólida para transferir a outras peças.</span></p></div>
+    <div class="item"><p class="ask">Onde ampliar o repertório?</p><p><span>As cores da Calça Pantacourt concentram as melhores relações entre unidades e visualizações no Google Analytics, e a <span>Calça Pantacourt Malha - Verde Esmeralda</span> repete o padrão com bem menos visualizações (<span>8,1%</span> de compras por visualização). Novas cores das peças que já respondem são o caminho mais seguro de repertório; blusas básicas e acessórios ficam como teste de vitrine.</span></p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que priorizar</div>
+  <h2>Direcionamento de novos criativos</h2>
+  <p class="lede">O que vale a pena gravar e por quê, com base nos dados desta semana. Como produzir e apresentar cada peça é decisão do time da <span>Bixo Grillo</span>. <span>Priorizamos referências que se mantiveram por duas semanas.</span></p>
+  <div class="brief" style="margin-top:18px">
+    <div class="b"><div class="p">Prioridade alta</div><h3><span>Calça Pantacourt Malha - Preta</span></h3><p class="why"><b>Por quê:</b> lidera as unidades (<span>144</span>) e a receita de item (<span>R$17.830</span>) no Google Analytics, com <span>8,9%</span> de compras por visualização, acima da loja (<span>2,73%</span>) além do que o acaso explica.</p><p class="why"><b>Oportunidade:</b> a peça une volume de unidades registradas no Google Analytics e conversão acima da loja; novas cores e novos usos ampliam a vitrine da linha — a <span>Calça Pantacourt Malha - Verde Esmeralda</span> repete o padrão (<span>8,1%</span>) com bem menos visualizações.</p><p class="why"><b>Referência:</b> o vídeo de ângulo da calça sem numeração, consistente nas duas semanas.</p></div>
+    <div class="b"><div class="p">Recuperar eficiência</div><h3>Vestido Aurea</h3><p class="why"><b>Por quê:</b> segue com o maior volume de compras atribuídas pela Meta (<span>137</span>), mas o ROAS caiu de <span>7,8</span> para <span>4,8</span>; na vitrine, a <span>Vestido Boho Liso Longo Aurea - Preto</span> soma <span>3.064</span> visualizações com apenas <span>1,0%</span> de compras por visualização.</p><p class="why"><b>Oportunidade:</b> dar vitrine às cores que já respondem — a <span>Vestido Boho Liso Longo Aurea - Marsala</span> e a <span>Vestido Boho Liso Longo Aurea - Terracota</span> estão entre as de maior receita de item no Google Analytics — e testar novas abordagens da peça sem abandonar o criativo que ainda traz volume.</p><p class="why"><b>Referência:</b> o carrossel de conceito da Calça Pantacourt, consistente nas duas semanas.</p></div>
+    <div class="b"><div class="p">Testar com mais vitrine</div><h3><span>Blusa Básica de Alcinha - Azul</span></h3><p class="why"><b>Por quê:</b> <span>10</span> unidades com apenas <span>39</span> visualizações (<span>25,6%</span> de compras por visualização, contra <span>2,73%</span> da loja), e a <span>Blusa Básica de Alcinha - Branca</span> repete o padrão.</p><p class="why"><b>Oportunidade:</b> nenhuma das duas tem criativo entre os mostrados; com amostra pequena, isso é hipótese a testar — um criativo simples da peça mede se a resposta se mantém com mais vitrine.</p><p class="why"><b>Referência:</b> o formato de conteúdo de cliente do Vestido Morceguinho, consistente nas duas semanas.</p></div>
+  </div>
+</section>
+
+<div style="padding-block:40px 24px;border-top:1px solid var(--line);text-align:center">
+  <div class="eyebrow" style="color:var(--sage)"><span>Bixo Grillo</span> · Criativos &amp; Produtos</div>
+  <p class="muted" style="font-size:.84rem;margin-top:6px">Edição semanal · <span>30/11</span>–<span>06/12/2026</span></p>
+</div>
+
+</div>
+
+</body>
+</html>
